@@ -39,3 +39,14 @@ State array `tasks` di `src/App.jsx` menyimpan objek dengan kunci persis berikut
 1. Pembaruan state array wajib immutable (`[...tasks, newTask]`, `.map()`, `.filter()`).
 2. Data `tasks` tersimpan otomatis di `localStorage` dengan kunci `"kanban-mandiri-tasks"`.
 3. Proyek lolos `npm run build` tanpa error maupun warning.
+4. Pencarian tidak mengubah isi `localStorage` maupun skema data pada bagian 3.
+
+### Iterasi 3: `src/components/SearchBar.jsx` (Fitur Pencarian via Pull Request)
+
+- Menerima props: `keyword` dan `onKeywordChange`.
+- Menampilkan input teks pencarian dengan placeholder "Cari tugas berdasarkan judul...".
+- Pencarian berdasarkan `title`, tidak membedakan huruf besar/kecil, dan spasi di awal/akhir kata kunci diabaikan.
+- Tombol "Reset" muncul hanya saat kata kunci tidak kosong dan mengosongkan kata kunci.
+- State `keyword` disimpan di `src/App.jsx`; daftar hasil dihitung dengan `.filter()` tanpa mengubah array `tasks`.
+- Jika tidak ada tugas yang cocok, tampilkan pesan `<p className="kosong">` yang menyebut kata kunci.
+- Pencarian dapat digabung dengan filter status pada `TaskList`.
