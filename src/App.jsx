@@ -1,18 +1,23 @@
-// src/App.jsx (Integrasi Lengkap TaskForm + TaskList)
+// src/App.jsx (Integrasi TaskForm + SearchBar + TaskList)
 import { useState, useEffect } from "react";
 import "./App.css";
 import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
+import SearchBar from "./components/SearchBar";
 
 function App() {
   const [tasks, setTasks] = useState(() => {
     const saved = localStorage.getItem("kanban-mandiri-tasks");
     return saved ? JSON.parse(saved) : [{ id: 1, title: "Contoh Tugas Awal dari PRD", priority: "Tinggi", completed: false }];
   });
+  const [keyword, setKeyword] = useState("");
 
   useEffect(() => {
     localStorage.setItem("kanban-mandiri-tasks", JSON.stringify(tasks));
   }, [tasks]);
+
+  const kataKunci = keyword.trim().toLowerCase();
+  const hasilCari = tasks.filter((t) => t.title.toLowerCase().includes(kataKunci));
 
   const handleAddTask = (newTask) => {
     setTasks([...tasks, newTask]);
@@ -38,7 +43,8 @@ function App() {
       </section>
       <section className="kartu">
         <h2>Daftar Tugas</h2>
-        <TaskList tasks={tasks} onToggleTask={handleToggleTask} onDeleteTask={handleDeleteTask} />
+        <SearchBar keyword={keyword} onKeywordChange={setKeyword} />
+        {kataKunci !== "" && hasilCari.length === 0 ? <p className="kosong">Tidak ada tugas yang cocok dengan kata kunci: {keyword.trim()}</p> : <TaskList tasks={hasilCari} onToggleTask={handleToggleTask} onDeleteTask={handleDeleteTask} />}
       </section>
     </div>
   );
